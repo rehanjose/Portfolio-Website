@@ -1322,28 +1322,25 @@ body::after {
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 22px;
     padding: 26px 28px;
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
                 0 0 0 1px rgba(255, 255, 255, 0.08) inset,
                 0 1px 0 0 rgba(255, 255, 255, 0.16) inset;
     cursor: pointer;
     opacity: 0;
-    transform: translateY(60px) scale(0.97);
-    filter: blur(6px);
-    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-                filter 0.4s ease,
-                opacity 0.5s ease,
-                box-shadow 0.4s ease,
-                border-color 0.4s ease,
+    transform: translateY(40px) scale(0.98);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+                opacity 0.45s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease,
                 background 0.3s ease;
-    will-change: transform, filter, opacity;
+    will-change: transform, opacity;
 }
 
 .project-card.is-visible {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
 }
 
 .project-card.hidden,
@@ -1848,30 +1845,27 @@ body::after {
     background: rgba(20, 20, 25, 0.45);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 20px;
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
                 0 0 0 1px rgba(255, 255, 255, 0.08) inset,
                 0 1px 0 0 rgba(255, 255, 255, 0.16) inset;
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.65s ease,
-                background 0.35s ease,
-                border-color 0.35s ease,
-                box-shadow 0.35s ease;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
     width: 100%;
     outline: none;
     opacity: 0;
-    filter: blur(6px);
-    transform: translateY(28px);
-    will-change: transform, opacity, filter;
+    transform: translateY(24px);
+    will-change: transform, opacity;
 }
 
 .experience-card.is-visible {
     opacity: 1;
-    filter: blur(0);
     transform: translateY(0);
 }
 
@@ -4117,11 +4111,69 @@ body::after {
     transform: scale(1.08);
 }
 
+/* Stage Wrapper with Left/Right Floating Arrows */
+.story-stage-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.story-side-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(24, 24, 28, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    z-index: 15;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.story-side-arrow--prev {
+    left: -64px;
+}
+
+.story-side-arrow--next {
+    right: -64px;
+}
+
+.story-side-arrow:hover:not(:disabled) {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 8px 26px rgba(255, 255, 255, 0.26);
+}
+
+.story-side-arrow:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.98);
+}
+
+.story-side-arrow:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
 /* Comic Frame Stage (4:5 aspect ratio matching 2733x3420, enlarged) */
 .story-stage {
     position: relative;
     aspect-ratio: 2733 / 3420;
-    height: min(calc(100dvh - 132px), 760px);
+    height: min(calc(100dvh - 108px), 780px);
     width: auto;
     max-width: 100%;
     margin: 0 auto;
@@ -4394,6 +4446,25 @@ body::after {
                 0 0 0 1px rgba(17, 17, 17, 0.08);
 }
 
+[data-theme="light"] .story-side-arrow {
+    background: rgba(17, 17, 17, 0.08);
+    border-color: rgba(17, 17, 17, 0.22);
+    color: #111111;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .story-side-arrow:hover:not(:disabled) {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.22);
+}
+
+[data-theme="light"] .story-side-arrow:disabled {
+    opacity: 0.28;
+    box-shadow: none;
+}
+
 [data-theme="light"] .story-nav-btn {
     background: rgba(17, 17, 17, 0.08);
     border-color: rgba(17, 17, 17, 0.22);
@@ -4450,6 +4521,29 @@ body::after {
         width: 38px;
         height: 38px;
     }
+
+    .story-side-arrow {
+        width: 38px;
+        height: 38px;
+        background: rgba(18, 18, 22, 0.78);
+        border-color: rgba(255, 255, 255, 0.26);
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .story-side-arrow--prev {
+        left: 10px;
+    }
+
+    .story-side-arrow--next {
+        right: 10px;
+    }
+
+    [data-theme="light"] .story-side-arrow {
+        background: rgba(18, 18, 22, 0.78);
+        border-color: rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+    }
 }
 
 @media (max-width: 600px) {
@@ -4469,13 +4563,13 @@ body::after {
     .story-stage {
         width: 100%;
         height: auto;
-        max-height: calc(100dvh - 165px);
+        max-height: calc(100dvh - 135px);
         border-radius: 14px;
     }
 
-    .story-nav-btn {
-        font-size: 11.5px;
-        padding: 10px 12px;
+    .story-side-arrow {
+        width: 36px;
+        height: 36px;
     }
 
     .story-case-study-btn {

@@ -1383,11 +1383,12 @@
     <div class="scroll-progress-line" id="scrollProgress"></div>
 
     <!-- ── 3-PART NAVBAR FOR PROJECT VIEW ── -->
-    <!-- Top Left Corner: Project Name (Desktop) / Back (Mobile) -->
+    <!-- Top Left Corner: Back to Playground (Desktop) / Back (Mobile) -->
     <div class="fixed top-6 left-6 md:left-12 z-50 flex items-center h-14">
-        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;"
+        <a href="../../playground.html"
             class="nav-resume-btn hidden md:inline-flex items-center gap-2 bg-zinc-900/30 backdrop-blur-xl border border-white/10 shadow-2xl rounded-full px-6 py-3 h-14 text-xs font-bold uppercase tracking-widest text-white hover:border-white/30 hover:bg-white hover:text-black hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] transition-all duration-300">
-            <span>CONVERGE 2025</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back to Playground</span>
         </a>
         <a href="../../playground.html" onclick="if (window.history.length > 1 && document.referrer) { window.history.back(); return false; }"
             class="nav-resume-btn mobile-back-btn inline-flex md:hidden items-center gap-2 bg-zinc-900/30 backdrop-blur-xl border border-white/10 shadow-2xl rounded-full px-5 py-3 h-14 text-xs font-bold uppercase tracking-widest text-white hover:border-white/30 hover:bg-white hover:text-black hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] transition-all duration-300"
@@ -1416,8 +1417,10 @@
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Home</a>
                     <a href="../../about.html"
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">About</a>
+                    <a href="../../projects.html"
+                        class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Projects</a>
                     <a href="../../playground.html"
-                        class="nav-link active text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Playground</a>
+                        class="nav-link active text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Play</a>
                     <a href="../../index.html#contact"
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Contact</a>
                 </div>
@@ -1433,13 +1436,8 @@
         </nav>
     </div>
 
-    <!-- Top Right Corner: Back to Playground & Mobile Toggle -->
-    <div class="fixed top-6 right-6 md:right-12 z-50 flex items-center gap-3 h-14">
-        <a href="../../playground.html"
-            class="nav-resume-btn hidden md:inline-flex items-center gap-2 bg-zinc-900/30 backdrop-blur-xl border border-white/10 shadow-2xl rounded-full px-6 py-3 h-14 text-xs font-bold uppercase tracking-widest text-white hover:border-white/30 hover:bg-white hover:text-black hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] transition-all duration-300">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>Back to Playground</span>
-        </a>
+    <!-- Top Right Corner: Mobile Menu Toggle -->
+    <div class="fixed top-6 right-6 md:right-12 z-50 flex md:hidden items-center gap-3 h-14">
         <button id="mobile-menu-toggle"
             class="md:hidden flex items-center justify-center w-14 h-14 rounded-full bg-zinc-900/30 backdrop-blur-xl border border-white/10 text-white hover:border-white/30 transition-all duration-300"
             aria-label="Toggle Menu">
@@ -1456,7 +1454,8 @@
             <nav class="mobile-nav">
                 <a href="../../index.html#home" class="mobile-nav-link">Home</a>
                 <a href="../../about.html" class="mobile-nav-link">About</a>
-                <a href="../../playground.html" class="mobile-nav-link">Playground</a>
+                <a href="../../projects.html" class="mobile-nav-link">Projects</a>
+                <a href="../../playground.html" class="mobile-nav-link">Play</a>
                 <a href="../../index.html#contact" class="mobile-nav-link">Contact</a>
                 <a href="../../ResumeRehanJose.pdf" target="_blank" class="mobile-nav-link mobile-nav-resume">
                     <span>Resume</span>
@@ -2068,35 +2067,50 @@
 
             if (typeof St === 'undefined' || !St.PageFlip) return;
 
-            const frag = document.createDocumentFragment();
-            for (let i = 1; i <= totalBookPages; i++) {
-                const sheet = document.createElement('div');
-                sheet.className = 'book-sheet';
-                sheet.innerHTML = `<img src="${pageUrl(i)}" alt="Converge 2025 Playbook Page ${i}" loading="${i <= 4 ? 'eager' : 'lazy'}">`;
-                frag.appendChild(sheet);
+            const mountDesktopFlipbook = () => {
+                if (flipContainer.childElementCount > 0) return;
+                const frag = document.createDocumentFragment();
+                for (let i = 1; i <= totalBookPages; i++) {
+                    const sheet = document.createElement('div');
+                    sheet.className = 'book-sheet';
+                    sheet.innerHTML = `<img src="${pageUrl(i)}" alt="Converge 2025 Playbook Page ${i}" loading="${i <= 4 ? 'eager' : 'lazy'}" decoding="async">`;
+                    frag.appendChild(sheet);
+                }
+                flipContainer.appendChild(frag);
+
+                const holderWidth = flipContainer.parentElement ? flipContainer.parentElement.clientWidth : 820;
+                const size = Math.max(260, Math.min(Math.floor((holderWidth - 16) / 2), 390));
+                const pageFlip = new St.PageFlip(flipContainer, {
+                    width: size,
+                    height: size,
+                    size: 'fixed',
+                    showCover: true,
+                    usePortrait: false,
+                    mobileScrollSupport: true,
+                    maxShadowOpacity: 0.45
+                });
+
+                pageFlip.loadFromHTML(flipContainer.querySelectorAll('.book-sheet'));
+
+                pageFlip.on('flip', (e) => {
+                    if (counterEl) counterEl.textContent = `${e.data + 1} / ${totalBookPages}`;
+                });
+
+                prevBtn?.addEventListener('click', () => pageFlip.flipPrev());
+                nextBtn?.addEventListener('click', () => pageFlip.flipNext());
+            };
+
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries) => {
+                    if (entries.some((e) => e.isIntersecting)) {
+                        obs.disconnect();
+                        mountDesktopFlipbook();
+                    }
+                }, { rootMargin: '350px 0px' });
+                obs.observe(flipContainer);
+            } else {
+                mountDesktopFlipbook();
             }
-            flipContainer.appendChild(frag);
-
-            const holderWidth = flipContainer.parentElement ? flipContainer.parentElement.clientWidth : 820;
-            const size = Math.max(260, Math.min(Math.floor((holderWidth - 16) / 2), 390));
-            const pageFlip = new St.PageFlip(flipContainer, {
-                width: size,
-                height: size,
-                size: 'fixed',
-                showCover: true,
-                usePortrait: false,
-                mobileScrollSupport: true,
-                maxShadowOpacity: 0.45
-            });
-
-            pageFlip.loadFromHTML(flipContainer.querySelectorAll('.book-sheet'));
-
-            pageFlip.on('flip', (e) => {
-                if (counterEl) counterEl.textContent = `${e.data + 1} / ${totalBookPages}`;
-            });
-
-            prevBtn?.addEventListener('click', () => pageFlip.flipPrev());
-            nextBtn?.addEventListener('click', () => pageFlip.flipNext());
         })();
 
         // Floating Bottom-Center Scroll to Top Button

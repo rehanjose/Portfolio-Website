@@ -35,7 +35,7 @@
         rel="stylesheet">
 
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles.css?v=48">
+    <link rel="stylesheet" href="styles.css?v=51">
 
     <!-- Preload theme backdrops for instant switching -->
     <link rel="preload" as="image" href="Homepage%20Assets/NETBACKDROPBLACK.png">
@@ -78,8 +78,10 @@
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Home</a>
                     <a href="about.html"
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">About</a>
-                    <a href="#projects" data-section="projects"
+                    <a href="projects.html" data-section="projects"
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Projects</a>
+                    <a href="playground.html"
+                        class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Play</a>
                     <a href="#contact" data-section="contact"
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Contact</a>
                 </div>
@@ -106,7 +108,8 @@
             <nav class="mobile-nav">
                 <a href="#home" class="mobile-nav-link">Home</a>
                 <a href="about.html" class="mobile-nav-link">About</a>
-                <a href="#projects" class="mobile-nav-link">Projects</a>
+                <a href="projects.html" class="mobile-nav-link">Projects</a>
+                <a href="playground.html" class="mobile-nav-link">Play</a>
                 <a href="#contact" class="mobile-nav-link">Contact</a>
                 <a href="ResumeRehanJose.pdf" target="_blank" class="mobile-nav-link mobile-nav-resume">
                     <span>Resume</span>
@@ -144,7 +147,7 @@
                 <!-- Center: Profile Image with Caption -->
                 <div class="hero-image">
                     <div class="photo-wrapper">
-                        <img src="Homepage%20Assets/mainphoto.jpg" alt="Rehan Jose" class="profile-photo">
+                        <img src="Homepage%20Assets/mainphoto.jpg" alt="Rehan Jose" class="profile-photo" loading="eager" fetchpriority="high" decoding="async">
                     </div>
                     <p class="photo-caption">
                         <span class="status-pulse-dot"></span>
@@ -187,34 +190,22 @@
 
         <!-- Projects Section -->
         <section id="projects" class="projects-section">
-            <!-- Projects Header with Category List -->
+            <!-- Projects Header -->
             <div class="projects-header-wrapper">
                 <div class="projects-header-left">
                     <h2 class="projects-title">PROJECTS</h2>
                     <p class="projects-subtitle">A curated collection of my work across design disciplines</p>
                 </div>
-
-                <!-- Projects Status Toggle Bar (Parallel to Title) -->
-                <div class="projects-status-toggle-wrapper">
-                    <div class="projects-status-toggle" role="tablist" aria-label="Filter projects by status">
-                        <button class="status-toggle-btn active" data-status="real" role="tab" aria-selected="true">
-                            <span>Real</span>
-                        </button>
-                        <button class="status-toggle-btn" data-status="concept" role="tab" aria-selected="false">
-                            <span>Concept</span>
-                        </button>
-                    </div>
-                </div>
             </div>
 
             <div class="projects-container">
                 <div class="projects-grid">
-                    <!-- Project 1 — Xplor AI Mobility (Real) -->
-                    <div class="project-card" data-category="ui-ux" data-status="real" data-glow="255, 255, 255" data-glow-override
+                    <!-- Project 1 — Xplor AI Mobility -->
+                    <div class="project-card" data-category="ui-ux" data-glow="255, 255, 255" data-glow-override
                         onclick="openProjectWithTracking('projects/Xplor/xplor.html', 'Xplor AI Mobility')">
                         <div class="project-image-wrapper">
-                            <img src="xplorthumbnail.png" alt="Xplor AI Mobility project thumbnail"
-                                class="project-thumbnail">
+                            <img src="xplorthumbnail.webp" alt="Xplor AI Mobility project thumbnail"
+                                class="project-thumbnail" loading="lazy" decoding="async">
                             <p class="project-copyright">© Xplor AI Mobility. All rights reserved.</p>
                         </div>
                         <div class="project-info">
@@ -223,26 +214,26 @@
                         </div>
                     </div>
 
-                    <!-- Project 2 — Accessibility in Exams / CEED (Concept 1st) -->
-                    <div class="project-card status-hidden" data-category="ui-ux" data-status="concept" data-glow="255, 255, 255" data-glow-override
-                        onclick="openProjectWithTracking('projects/CEED/ceed.html', 'CEED Accessibility Case Study')">
+                    <!-- Project 2 — Dinely -->
+                    <div class="project-card" data-category="ui-ux" data-glow="255, 255, 255" data-glow-override
+                        onclick="openStoryModal('dinely')">
                         <div class="project-image-wrapper">
-                            <div class="project-status-badge">IN PROGRESS</div>
-                            <img src="inclusive.png" alt="Accessibility in Exams project thumbnail"
-                                class="project-thumbnail">
+                            <img src="dinelythumbnail1.webp" alt="Dinely project thumbnail"
+                                class="project-thumbnail" loading="lazy" decoding="async">
                         </div>
                         <div class="project-info">
-                            <h3 class="project-title">THE EXAM IS ACCESSIBLE. IS THE JOURNEY TO IT?</h3>
-                            <p class="project-description">Indian competitive examinations provide various provisions and accommodations for candidates with disabilities, but inclusivity often becomes an afterthought when it comes to the application process. This case study explores whether candidates can independently navigate the digital journey to access these provisions—from discovering relevant information and understanding eligibility to registering, requesting accommodations, and completing the application.</p>
+                            <h3 class="project-title">Dinely</h3>
+                            <p class="project-description">Helping individuals and groups effortlessly decide where to
+                                eat by aligning <br class="project-description-break--laptop-hide">preferences, dietary needs, and choices.</p>
                         </div>
                     </div>
 
-                    <!-- Project 3 — Eravathody Handloom Weavers (Real) -->
-                    <div class="project-card" data-category="ui-ux" data-status="real" data-glow="255, 255, 255" data-glow-override
+                    <!-- Project 3 — Eravathody Handloom Weavers -->
+                    <div class="project-card" data-category="ui-ux" data-glow="255, 255, 255" data-glow-override
                         onclick="openStoryModal('eravathody')">
                         <div class="project-image-wrapper">
                             <img src="eravathodythumbnail.jpg" alt="Eravathody Handloom Weavers project thumbnail"
-                                class="project-thumbnail">
+                                class="project-thumbnail" loading="lazy" decoding="async">
                             <p class="project-copyright">© Eravathody Weavers. All rights reserved.</p>
                         </div>
                         <div class="project-info">
@@ -252,83 +243,26 @@
                         </div>
                     </div>
 
-                    <!-- Project 4 — Dinely (Concept 2nd) -->
-                    <div class="project-card status-hidden" data-category="ui-ux" data-status="concept" data-glow="255, 255, 255" data-glow-override
-                        onclick="openStoryModal('dinely')">
-                        <div class="project-image-wrapper">
-                            <img src="dinelythumbnail1.png" alt="Dinely project thumbnail"
-                                class="project-thumbnail">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title">Dinely</h3>
-                            <p class="project-description">Helping individuals and groups effortlessly decide where to
-                                eat by aligning <br class="project-description-break--laptop-hide">preferences, dietary needs, and choices.</p>
-                        </div>
-                    </div>
-
-                    <!-- Project 5 — ReflexLabs AI (Real) -->
-                    <div class="project-card" data-category="ui-ux" data-status="real" data-glow="255, 255, 255" data-glow-override
-                        onclick="openStoryModal('reflexlabs')">
-                        <div class="project-image-wrapper">
-                            <img src="thumbnailreflex.png" alt="ReflexLabs AI Website Redesign thumbnail"
-                                class="project-thumbnail">
-                            <p class="project-copyright">© ReflexLabs AI. All rights reserved.</p>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-eyebrow">REFLEXLABS.AI</span>
-                            <h3 class="project-title">THE FIRST PROBLEM WASN’T THE PRODUCT. IT WAS THE FIRST IMPRESSION.</h3>
-                            <p class="project-description">This case study explores how a weak digital first impression can undermine trust, and how research-led UX and visual design can turn a promising product into a more credible experience.</p>
-                        </div>
-                    </div>
-
-                    <!-- Project 6 — STRYDE (Concept 3rd) -->
-                    <div class="project-card status-hidden" data-category="experience-design" data-status="concept" data-glow="255, 255, 255"
-                        data-glow-override onclick="openStoryModal('stryde')">
-                        <div class="project-image-wrapper">
-                            <img src="strydethumbnail.jpeg" alt="STRYDE project thumbnail"
-                                class="project-thumbnail">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title">WHEN THE GAME IS BIG, WHY DOES INDIA'S VIEWING EXPERIENCE FEEL SMALL?</h3>
-                            <p class="project-description">This case study explores the gap between India’s growing sports fandom and the lack of dedicated spaces to experience it—rethinking public viewing through comfort, atmosphere, immersion, and community.</p>
-                        </div>
-                    </div>
-
-                    <!-- Project 7 — mParivahan Redesign (Concept 4th) -->
-                    <div class="project-card status-hidden" data-category="ui-ux" data-status="concept" data-glow="255, 255, 255" data-glow-override
-                        onclick="openMparivahanModal()">
+                    <!-- Project 4 — Accessibility in Exams / CEED -->
+                    <div class="project-card" data-category="ui-ux" data-glow="255, 255, 255" data-glow-override
+                        onclick="openProjectWithTracking('projects/CEED/ceed.html', 'CEED Accessibility Case Study')">
                         <div class="project-image-wrapper">
                             <div class="project-status-badge">IN PROGRESS</div>
-                            <img src="mparivahanthumbnail.webp" alt="mParivahan Redesign project thumbnail"
-                                class="project-thumbnail">
+                            <img src="inclusive.webp" alt="Accessibility in Exams project thumbnail"
+                                class="project-thumbnail" loading="lazy" decoding="async">
                         </div>
                         <div class="project-info">
-                            <span class="project-eyebrow">NEXTGEN MPARIVAHAN</span>
-                            <h3 class="project-title">INDIA RELIES ON IT. BUT CAN PEOPLE ACTUALLY USE IT EASILY?</h3>
-                            <p class="project-description">With 50M+ downloads, 7 lakh+ Google Play reviews, and ratings of just 3.3★ on Android and 2.2★ on iOS, mParivahan presents a striking gap between reach and satisfaction. This case study investigates what lies behind it—and whether NextGen mParivahan is truly built for the next generation.</p>
-                        </div>
-                    </div>
-
-                    <!-- Project 8 — AlexaBot (Hidden on Landing) -->
-                    <div class="project-card hidden" data-category="3d-spatial" data-status="concept" data-glow="255, 255, 255"
-                        data-glow-override onclick="openProjectWithTracking('projects/AlexaBot/alexabot.html', 'AlexaBot')">
-                        <div class="project-image-wrapper">
-                            <img src="Homepage%20Assets/ALEXABOT.png" alt="AlexaBot — 3D Design"
-                                class="project-thumbnail">
-                            <p class="project-copyright">© AlexaBot. All rights reserved.</p>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title">AlexaBot</h3>
-                            <p class="project-description">Reimagining Alexa as a mobile, customizable companion with personality.</p>
+                            <h3 class="project-title">THE EXAM IS ACCESSIBLE. IS THE JOURNEY TO IT?</h3>
+                            <p class="project-description">Indian competitive examinations provide various provisions and accommodations for candidates with disabilities, but inclusivity often becomes an afterthought when it comes to the application process. This case study explores whether candidates can independently navigate the digital journey to access these provisions—from discovering relevant information and understanding eligibility to registering, requesting accommodations, and completing the application.</p>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- Playground Button -->
+                <!-- View More Projects Button -->
                 <div class="view-more-projects-wrapper">
-                    <a href="playground.html" class="view-more-projects-btn">
-                        <span>Playground</span>
+                    <a href="projects.html" class="view-more-projects-btn">
+                        <span>View More Projects</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
@@ -340,7 +274,7 @@
         <!-- Contact Section -->
         <section id="contact" class="contact-section">
 
-            <img src="Homepage%20Assets/contact-us.png" alt="Contact Us" class="contact-image reveal-up">
+            <img src="Homepage%20Assets/contact-us.webp" alt="Contact Us" class="contact-image reveal-up" loading="lazy" decoding="async">
 
             <!-- Big headline -->
             <div class="contact-headline-wrap reveal-up">
@@ -467,7 +401,7 @@
     </div>
 
     <!-- Custom JavaScript -->
-    <script src="script.js?v=48"></script>
+    <script src="script.js?v=52"></script>
 </body>
 
 </html>

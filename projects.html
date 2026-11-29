@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Projects — Rehan Jose</title>
+    <title>Selected Work — Rehan Jose</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/png" href="Homepage Assets/logo.png">
 
@@ -35,7 +35,7 @@
         rel="stylesheet">
 
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles.css?v=48">
+    <link rel="stylesheet" href="styles.css?v=51">
 
     <!-- Preload theme backdrops for instant switching -->
     <link rel="preload" as="image" href="Homepage%20Assets/NETBACKDROPBLACK.png">
@@ -73,6 +73,8 @@
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">About</a>
                     <a href="projects.html"
                         class="nav-link active text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Projects</a>
+                    <a href="playground.html"
+                        class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Play</a>
                     <a href="index.html#contact"
                         class="nav-link text-xs font-bold uppercase tracking-widest text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)] transition-all duration-300">Contact</a>
                 </div>
@@ -100,6 +102,7 @@
                 <a href="index.html#home" class="mobile-nav-link">Home</a>
                 <a href="about.html" class="mobile-nav-link">About</a>
                 <a href="projects.html" class="mobile-nav-link">Projects</a>
+                <a href="playground.html" class="mobile-nav-link">Play</a>
                 <a href="index.html#contact" class="mobile-nav-link">Contact</a>
                 <a href="ResumeRehanJose.pdf" target="_blank" class="mobile-nav-link mobile-nav-resume">
                     <span>Resume</span>
@@ -122,8 +125,9 @@
 
             <!-- Archive Header -->
             <div class="archive-header">
-                <span class="archive-eyebrow">SELECTED WORKS &amp; ARCHIVE</span>
-                <h1 class="archive-title">ALL PROJECTS</h1>
+                <span class="archive-eyebrow">PRODUCT, UX &amp; EXPERIENCE DESIGN</span>
+                <h1 class="archive-title">SELECTED WORK</h1>
+                <p class="archive-subtitle">Research-led case studies, product redesigns, and design explorations.</p>
             </div>
 
             <!-- Projects Grid -->
@@ -133,8 +137,8 @@
                 <div class="project-card" data-category="product ui-web" data-glow="255, 255, 255" data-glow-override
                     onclick="openProjectWithTracking('projects/Xplor/xplor.html', 'Xplor AI Mobility')">
                     <div class="project-image-wrapper">
-                        <img src="xplorthumbnail.png" alt="Xplor AI Mobility project thumbnail"
-                            class="project-thumbnail">
+                        <img src="xplorthumbnail.webp" alt="Xplor AI Mobility project thumbnail"
+                            class="project-thumbnail" loading="lazy" decoding="async">
                         <p class="project-copyright">© Xplor AI Mobility. All rights reserved.</p>
                     </div>
                     <div class="project-info">
@@ -143,17 +147,16 @@
                     </div>
                 </div>
 
-                <!-- 2: STRYDE -->
-                <div class="project-card" data-category="product" data-glow="255, 255, 255" data-glow-override
-                    onclick="openStoryModal('stryde')">
+                <!-- 2: Dinely -->
+                <div class="project-card" data-category="product ui-web" data-glow="255, 255, 255" data-glow-override
+                    onclick="openStoryModal('dinely')">
                     <div class="project-image-wrapper">
-                        <img src="strydethumbnail.jpeg" alt="STRYDE project thumbnail"
-                            class="project-thumbnail">
-                        <p class="project-copyright">© STRYDE. All rights reserved.</p>
+                        <img src="dinelythumbnail1.webp" alt="Dinely project thumbnail"
+                            class="project-thumbnail" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
-                        <h3 class="project-title">WHEN THE GAME IS BIG, WHY DOES INDIA'S VIEWING EXPERIENCE FEEL SMALL?</h3>
-                        <p class="project-description">This case study explores the gap between India’s growing sports fandom and the lack of dedicated spaces to experience it—rethinking public viewing through comfort, atmosphere, immersion, and community.</p>
+                        <h3 class="project-title">Dinely</h3>
+                        <p class="project-description">Helping individuals and groups effortlessly decide where to eat by aligning preferences, dietary needs, and choices.</p>
                     </div>
                 </div>
 
@@ -162,7 +165,7 @@
                     onclick="openStoryModal('eravathody')">
                     <div class="project-image-wrapper">
                         <img src="eravathodythumbnail.jpg" alt="Eravathody Handloom Weavers project thumbnail"
-                            class="project-thumbnail">
+                            class="project-thumbnail" loading="lazy" decoding="async">
                         <p class="project-copyright">© Eravathody Weavers. All rights reserved.</p>
                     </div>
                     <div class="project-info">
@@ -172,25 +175,26 @@
                     </div>
                 </div>
 
-                <!-- 3: Dinely (In Progress) -->
+                <!-- 4: Accessibility in Exams / CEED (In Progress) -->
                 <div class="project-card" data-category="product ui-web" data-glow="255, 255, 255" data-glow-override
-                    onclick="openStoryModal('dinely')">
+                    onclick="openProjectWithTracking('projects/CEED/ceed.html', 'CEED Accessibility Case Study')">
                     <div class="project-image-wrapper">
-                        <img src="dinelythumbnail1.png" alt="Dinely project thumbnail"
-                            class="project-thumbnail">
+                        <div class="project-status-badge">IN PROGRESS</div>
+                        <img src="inclusive.webp" alt="Accessibility in Exams project thumbnail"
+                            class="project-thumbnail" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
-                        <h3 class="project-title">Dinely</h3>
-                        <p class="project-description">Helping individuals and groups effortlessly decide where to eat by aligning preferences, dietary needs, and choices.</p>
+                        <h3 class="project-title">THE EXAM IS ACCESSIBLE. IS THE JOURNEY TO IT?</h3>
+                        <p class="project-description">Indian competitive examinations provide various provisions and accommodations for candidates with disabilities, but inclusivity often becomes an afterthought when it comes to the application process. This case study explores whether candidates can independently navigate the digital journey to access these provisions—from discovering relevant information and understanding eligibility to registering, requesting accommodations, and completing the application.</p>
                     </div>
                 </div>
 
-                <!-- 4: ReflexLabs AI -->
+                <!-- 5: ReflexLabs AI -->
                 <div class="project-card" data-category="product ui-web" data-glow="255, 255, 255" data-glow-override
                     onclick="openStoryModal('reflexlabs')">
                     <div class="project-image-wrapper">
-                        <img src="thumbnailreflex.png" alt="ReflexLabs AI Website Redesign thumbnail"
-                            class="project-thumbnail">
+                        <img src="thumbnailreflex.webp" alt="ReflexLabs AI Website Redesign thumbnail"
+                            class="project-thumbnail" loading="lazy" decoding="async">
                         <p class="project-copyright">© ReflexLabs AI. All rights reserved.</p>
                     </div>
                     <div class="project-info">
@@ -200,13 +204,27 @@
                     </div>
                 </div>
 
-                <!-- 5: NextGen mParivahan (In Progress) -->
+                <!-- 6: STRYDE -->
+                <div class="project-card" data-category="product" data-glow="255, 255, 255" data-glow-override
+                    onclick="openStoryModal('stryde')">
+                    <div class="project-image-wrapper">
+                        <img src="strydethumbnail.jpeg" alt="STRYDE project thumbnail"
+                            class="project-thumbnail" loading="lazy" decoding="async">
+                        <p class="project-copyright">© STRYDE. All rights reserved.</p>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">WHEN THE GAME IS BIG, WHY DOES INDIA'S VIEWING EXPERIENCE FEEL SMALL?</h3>
+                        <p class="project-description">This case study explores the gap between India’s growing sports fandom and the lack of dedicated spaces to experience it—rethinking public viewing through comfort, atmosphere, immersion, and community.</p>
+                    </div>
+                </div>
+
+                <!-- 7: NextGen mParivahan (In Progress) -->
                 <div class="project-card" data-category="product ui-web" data-glow="255, 255, 255" data-glow-override
                     onclick="openMparivahanModal()">
                     <div class="project-image-wrapper">
                         <div class="project-status-badge">IN PROGRESS</div>
                         <img src="mparivahanthumbnail.webp" alt="mParivahan Redesign project thumbnail"
-                            class="project-thumbnail">
+                            class="project-thumbnail" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                         <span class="project-eyebrow">NEXTGEN MPARIVAHAN</span>
@@ -215,41 +233,17 @@
                     </div>
                 </div>
 
-                <!-- 6: Accessibility in Exams (In Progress) -->
-                <div class="project-card" data-category="product ui-web" data-glow="255, 255, 255" data-glow-override
-                    onclick="openProjectWithTracking('projects/CEED/ceed.html', 'CEED Accessibility Case Study')">
-                    <div class="project-image-wrapper">
-                        <div class="project-status-badge">IN PROGRESS</div>
-                        <img src="inclusive.png" alt="Accessibility in Exams project thumbnail"
-                            class="project-thumbnail">
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">THE EXAM IS ACCESSIBLE. IS THE JOURNEY TO IT?</h3>
-                        <p class="project-description">Indian competitive examinations provide various provisions and accommodations for candidates with disabilities, but inclusivity often becomes an afterthought when it comes to the application process. This case study explores whether candidates can independently navigate the digital journey to access these provisions—from discovering relevant information and understanding eligibility to registering, requesting accommodations, and completing the application.</p>
-                    </div>
-                </div>
-
-                <!-- 7: AlexaBot -->
-                <div class="project-card" data-category="product" data-glow="255, 255, 255" data-glow-override
-                    onclick="openProjectWithTracking('projects/AlexaBot/alexabot.html', 'AlexaBot')">
-                    <div class="project-image-wrapper">
-                        <img src="Homepage%20Assets/ALEXABOT.png" alt="AlexaBot project thumbnail"
-                            class="project-thumbnail">
-                        <p class="project-copyright">© AlexaBot. All rights reserved.</p>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">AlexaBot</h3>
-                        <p class="project-description">Reimagining Alexa as a mobile, customizable companion with personality.</p>
-                    </div>
-                </div>
-
             </div>
 
-            <!-- Back to Home CTA -->
-            <div style="margin-top: 60px; display: flex; justify-content: center;">
+            <!-- Bottom CTAs -->
+            <div style="margin-top: 60px; display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;">
                 <a href="index.html#projects" class="view-more-projects-btn">
                     <i data-lucide="arrow-left" class="w-4 h-4" style="transform: rotate(0deg);"></i>
                     <span>Back to Overview</span>
+                </a>
+                <a href="playground.html" class="view-more-projects-btn">
+                    <span>Play</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </a>
             </div>
 
@@ -279,7 +273,8 @@
                     <ul class="sitemap-list">
                         <li><a href="index.html#home" class="sitemap-link">Home</a></li>
                         <li><a href="about.html" class="sitemap-link">About</a></li>
-                        <li><a href="projects.html" class="sitemap-link">Projects Archive</a></li>
+                        <li><a href="projects.html" class="sitemap-link">Projects</a></li>
+                        <li><a href="playground.html" class="sitemap-link">Play</a></li>
                         <li><a href="about.html#experience" class="sitemap-link">Experience</a></li>
                         <li><a href="index.html#contact" class="sitemap-link">Contact</a></li>
                         <li><a href="ResumeRehanJose.pdf" target="_blank" class="sitemap-link">Resume <span class="sitemap-link-external">↗</span></a></li>
@@ -457,7 +452,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=48"></script>
+    <script src="script.js?v=52"></script>
 </body>
 
 </html>

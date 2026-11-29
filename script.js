@@ -281,8 +281,11 @@ document.querySelectorAll('.theme-toggle').forEach(btn => {
 // --- SCROLL-BASED ACTIVE SECTION HIGHLIGHTING ---
 const navLinks = document.querySelectorAll('.nav-link');
 const sections = document.querySelectorAll('section[id]');
+const hasSectionNavLinks = Array.from(navLinks).some(link => link.hasAttribute('data-section'));
 
 function updateActiveNavLink() {
+    if (!hasSectionNavLinks) return;
+
     const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
 
     // Find which section is currently in view
@@ -316,7 +319,7 @@ let scrollTimeout;
 window.addEventListener('scroll', () => {
     clearTimeout(scrollTimeout);
     scrollTimeout = setTimeout(updateActiveNavLink, 10);
-});
+}, { passive: true });
 
 // Initial call to set the active link on page load
 updateActiveNavLink();
@@ -383,85 +386,10 @@ window.addEventListener('scroll', () => {
         updateHeroAnimations();
         rafId = null;
     });
-});
+}, { passive: true });
 
 // Initial call
 updateHeroAnimations();
-
-// --- PROJECT STATUS TOGGLE (REAL vs CONCEPT) ---
-const statusToggleBtns = document.querySelectorAll('.status-toggle-btn');
-
-function initProjectStatusToggle() {
-    if (!statusToggleBtns.length) return;
-
-    let currentStatus = 'real'; // Default to 'real'
-
-    function applyStatusFilter(status) {
-        currentStatus = status;
-
-        statusToggleBtns.forEach(btn => {
-            const isActive = btn.getAttribute('data-status') === status;
-            btn.classList.toggle('active', isActive);
-            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        });
-
-        // Only filter cards that aren't permanently hidden (AlexaBot, Beyond Jerseys, Graduation Showcase)
-        const landingCards = Array.from(document.querySelectorAll('.project-card')).filter(card => {
-            return !card.classList.contains('hidden');
-        });
-
-        landingCards.forEach(card => {
-            const cardStatus = card.getAttribute('data-status');
-            const shouldShow = (status === 'all' || cardStatus === status);
-
-            if (shouldShow) {
-                card.classList.remove('status-hidden');
-                card.style.display = 'flex';
-                requestAnimationFrame(() => {
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0) scale(1)';
-                });
-            } else {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(12px) scale(0.98)';
-                setTimeout(() => {
-                    if (card.getAttribute('data-status') !== currentStatus && currentStatus !== 'all') {
-                        card.classList.add('status-hidden');
-                        card.style.display = 'none';
-                    }
-                }, 250);
-            }
-        });
-
-        setTimeout(() => {
-            if (typeof refreshProjectStacking === 'function') {
-                refreshProjectStacking();
-            }
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-        }, 260);
-    }
-
-    statusToggleBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const status = btn.getAttribute('data-status');
-            if (status === currentStatus) {
-                // If clicked again, toggle to show both statuses
-                applyStatusFilter('all');
-                statusToggleBtns.forEach(b => b.classList.remove('active'));
-            } else {
-                applyStatusFilter(status);
-            }
-        });
-    });
-
-    // Initialize with default
-    applyStatusFilter('real');
-}
-
-// Run status toggle init
-initProjectStatusToggle();
 
 // --- ABOUT SECTION SCROLL ANIMATION & PROJECTS TRANSITION ---
 const aboutSection = document.getElementById('about');
@@ -632,7 +560,7 @@ if (aboutText && aboutSection && aboutContainer) {
             });
             ticking = true;
         }
-    });
+    }, { passive: true });
 
     // Initial call
     updateAboutAnimation();
@@ -1010,24 +938,21 @@ function ensureStoryModal() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
             <div class="story-progress-bar" id="story-progress-bar" role="tablist" aria-label="Story progress"></div>
-            <div class="story-stage" id="story-stage">
-                <button type="button" class="story-tap-zone story-tap-zone--prev" id="story-tap-prev" onclick="prevStoryFrame()" aria-label="Previous frame"></button>
-                <button type="button" class="story-tap-zone story-tap-zone--next" id="story-tap-next" onclick="nextStoryFrame()" aria-label="Next frame"></button>
-                <div class="story-stage-loader"><div class="story-spinner"></div></div>
-                <img src="" alt="Project Storyboard Frame" class="story-frame-img" id="story-frame-img" draggable="false">
+            <div class="story-stage-wrap">
+                <button type="button" class="story-side-arrow story-side-arrow--prev" id="story-prev-btn" onclick="prevStoryFrame()" aria-label="Previous frame">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="story-stage" id="story-stage">
+                    <button type="button" class="story-tap-zone story-tap-zone--prev" id="story-tap-prev" onclick="prevStoryFrame()" aria-label="Previous frame"></button>
+                    <button type="button" class="story-tap-zone story-tap-zone--next" id="story-tap-next" onclick="nextStoryFrame()" aria-label="Next frame"></button>
+                    <div class="story-stage-loader"><div class="story-spinner"></div></div>
+                    <img src="" alt="Project Storyboard Frame" class="story-frame-img" id="story-frame-img" draggable="false">
+                </div>
+                <button type="button" class="story-side-arrow story-side-arrow--next" id="story-next-btn" onclick="nextStoryFrame()" aria-label="Next frame">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
             </div>
             <div class="story-footer">
-                <div class="story-nav-row">
-                    <button type="button" class="story-nav-btn" id="story-prev-btn" onclick="prevStoryFrame()">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                        <span>Back</span>
-                    </button>
-                    <span class="story-counter" id="story-counter">01 / 09</span>
-                    <button type="button" class="story-nav-btn" id="story-next-btn" onclick="nextStoryFrame()">
-                        <span>Next</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </button>
-                </div>
                 <button type="button" class="story-case-study-btn" id="story-case-study-btn" onclick="goToStoryCaseStudy()">
                     <span class="story-skip-pill" id="story-skip-pill">SKIP</span>
                     <span>View Detailed Case Study</span>
