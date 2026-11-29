@@ -40,7 +40,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Portfolio Base Stylesheet -->
-    <link rel="stylesheet" href="../../styles.css?v=49">
+    <link rel="stylesheet" href="../../styles.css?v=51">
 
     <style>
         :root {
@@ -49,36 +49,40 @@
 
             /* Dark Theme (Default) */
             --bg-page: #000000;
-            --surface-card: rgba(255, 255, 255, 0.03);
-            --surface-hover: rgba(255, 255, 255, 0.06);
-            --border-subtle: rgba(255, 255, 255, 0.10);
-            --border-highlight: rgba(255, 255, 255, 0.22);
+            --surface-subtle: rgba(255, 255, 255, 0.04);
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-hover: rgba(255, 255, 255, 0.22);
             --text-main: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.72);
-            --text-muted: rgba(255, 255, 255, 0.45);
-            --accent-blue: #3b82f6;
-            --accent-blue-light: rgba(59, 130, 246, 0.12);
+            --text-secondary: rgba(255, 255, 255, 0.68);
+            --text-muted: rgba(255, 255, 255, 0.44);
+            --accent: #60a5fa;
+            --accent-soft: rgba(96, 165, 250, 0.12);
 
+            /* Matches Eravathody Weavers side margins & editorial column width */
             --column-width: 760px;
-            --deck-width: 960px;
         }
 
         /* Light Theme Adaptation */
         [data-theme="light"] {
-            --bg-page: #fcfcfb;
-            --surface-card: #ffffff;
-            --surface-hover: #f5f5f4;
-            --border-subtle: rgba(0, 0, 0, 0.08);
-            --border-highlight: rgba(0, 0, 0, 0.20);
-            --text-main: #141414;
-            --text-secondary: #525252;
-            --text-muted: #8c8c8c;
-            --accent-blue: #2563eb;
-            --accent-blue-light: #eaf1fb;
+            --bg-page: #fafafa;
+            --surface-subtle: rgba(4, 17, 31, 0.035);
+            --surface-hover: rgba(4, 17, 31, 0.07);
+            --border-subtle: #e8eaed;
+            --border-hover: rgba(4, 17, 31, 0.22);
+            --text-main: #04111f;
+            --text-secondary: #717880;
+            --text-muted: #8c939b;
+            --accent: #2563eb;
+            --accent-soft: rgba(37, 99, 235, 0.09);
         }
 
         *, *::before, *::after {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -86,7 +90,7 @@
             background-color: var(--bg-page);
             color: var(--text-main);
             min-height: 100vh;
-            line-height: 1.65;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
             transition: background-color 0.3s ease, color 0.3s ease;
@@ -99,7 +103,6 @@
         .nav-link,
         .nav-resume-btn,
         .mobile-nav-link,
-        .touch-link,
         .sitemap-link {
             text-decoration: none !important;
         }
@@ -110,487 +113,493 @@
             font-family: var(--font-mono) !important;
         }
 
-        /* Centered Single Column Stage */
+        /* ── Centered Editorial Column Stage (Exact Eravathody Weavers Side Padding) ── */
         .case-study-stage {
             position: relative;
             z-index: 2;
             width: 100%;
             max-width: var(--column-width);
             margin: 0 auto;
-            padding: 140px 24px 64px;
+            padding: 140px 24px 100px;
         }
 
-        .status-badge-row {
+        /* ── Hero Section ── */
+        .cs-hero {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            padding-bottom: 64px;
+        }
+
+        .cs-hero-head {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cs-meta-inline {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
             gap: 8px;
-            padding: 6px 14px;
-            border-radius: 9999px;
-            background: var(--accent-blue-light);
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent-blue);
-        }
-
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--accent-blue);
-            box-shadow: 0 0 8px var(--accent-blue);
-        }
-
-        .part-kicker {
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            letter-spacing: 0.1em;
-            color: var(--accent-blue);
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        .case-title {
-            font-size: 2.45rem;
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.035em;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            line-height: 1.5;
             color: var(--text-main);
-            margin-bottom: 14px;
         }
 
-        .case-subtitle {
-            font-size: 1.14rem;
-            font-weight: 400;
+        .cs-meta-sep {
+            color: var(--text-muted);
+        }
+
+        .cs-meta-status {
+            color: var(--accent);
+        }
+
+        .cs-title {
+            font-size: clamp(2rem, 4.2vw, 2.5rem);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .cs-lead {
+            font-size: 1.02rem;
+            font-weight: 500;
             line-height: 1.55;
             color: var(--text-secondary);
-            letter-spacing: -0.01em;
-            margin-bottom: 36px;
+            margin: 0;
         }
 
-        /* Hero Image Panel */
-        .hero-image-panel {
-            position: relative;
+        /* Hero Banner Sheet (Clean 20px Rounded Image, Zero Heavy Chrome) */
+        .cs-hero-media {
             width: 100%;
-            border-radius: 24px;
+            border-radius: 20px;
             overflow: hidden;
-            margin-bottom: 38px;
             border: 1px solid var(--border-subtle);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-            background-color: var(--surface-card);
+            background: var(--surface-subtle);
+            margin-top: 8px;
         }
 
-        .hero-panel-img {
+        .cs-hero-media img {
             width: 100%;
             height: auto;
             display: block;
             object-fit: cover;
-            transition: transform 0.75s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        .hero-image-panel:hover .hero-panel-img {
-            transform: scale(1.02);
-        }
-
-        /* Meta Strip Grid */
-        .meta-strip-grid {
+        /* Borderless 4-Column Metadata Grid (Amokh Style) */
+        .cs-meta-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px 20px;
-            padding: 8px 0 32px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            padding-top: 8px;
         }
 
-        .meta-item {
+        .cs-meta-col {
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
 
-        .meta-label {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
-
-        .meta-value {
-            font-size: 0.96rem;
+        .cs-meta-col h4 {
+            font-size: 0.98rem;
             font-weight: 600;
+            line-height: 1.25;
             color: var(--text-main);
+            margin: 0;
         }
 
-        .section-divider {
+        .cs-meta-col p {
+            font-size: 0.92rem;
+            font-weight: 500;
+            line-height: 1.45;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Minimal Chapter Jump Strip */
+        .cs-toc-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 8px;
+        }
+
+        .cs-toc-link {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 7px 13px;
+            border-radius: 9999px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-subtle);
+            transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .cs-toc-link:hover {
+            color: var(--text-main);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        /* Hairline Section Divider */
+        .cs-divider {
             width: 100%;
             height: 1px;
             background: var(--border-subtle);
-            margin: 12px 0 44px;
+            border: none;
+            margin: 0;
         }
 
-        .case-section-block {
-            margin-bottom: 48px;
-        }
-
-        .section-heading-text {
-            font-size: 1.55rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            color: var(--text-main);
-            margin-bottom: 16px;
-            line-height: 1.25;
-        }
-
-        .section-para {
-            font-size: 1.04rem;
-            line-height: 1.72;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-        }
-
-        .section-para:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Stat Cards Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin: 26px 0;
-        }
-
-        .stat-card {
-            background: var(--surface-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 20px 18px;
+        /* ── Editorial Chapter Section ── */
+        .cs-section {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 28px;
+            padding: 72px 0;
+            scroll-margin-top: 96px;
         }
 
-        .stat-number {
+        .cs-section-head {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cs-eyebrow {
+            font-size: 0.875rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .cs-h2 {
+            font-size: clamp(1.45rem, 2.8vw, 1.75rem);
+            font-weight: 600;
+            line-height: 1.28;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .cs-h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .cs-body {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cs-body p {
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .cs-body strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* Clean Borderless Numbered List (Amokh "Key problems" Style) */
+        .cs-numbered-block {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding-top: 4px;
+        }
+
+        .cs-numbered-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .cs-numbered-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .cs-numbered-title {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--text-main);
+        }
+
+        .cs-numbered-num {
+            color: var(--accent);
             font-family: var(--font-mono);
-            font-size: 1.65rem;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+
+        .cs-numbered-desc {
+            font-size: 0.96rem;
+            font-weight: 500;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Subtle Inline Metrics Row (Borderless Editorial Style) */
+        .cs-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .cs-metric-num {
+            font-family: var(--font-mono);
+            font-size: 1.45rem;
             font-weight: 700;
             color: var(--text-main);
-            line-height: 1.1;
+            line-height: 1.2;
+            margin-bottom: 4px;
         }
 
-        .stat-caption {
-            font-size: 0.84rem;
+        .cs-metric-label {
+            font-size: 0.86rem;
+            font-weight: 500;
             line-height: 1.45;
             color: var(--text-secondary);
         }
 
-        /* 3-Level Gap Cards */
-        .gap-cards {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-top: 20px;
-        }
-
-        .gap-card {
-            background: var(--surface-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 20px 22px;
-        }
-
-        .gap-card-header {
-            display: flex;
-            align-items: baseline;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-
-        .gap-num {
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--accent-blue);
-        }
-
-        .gap-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .gap-desc {
-            font-size: 0.96rem;
-            line-height: 1.65;
-            color: var(--text-secondary);
-        }
-
-        /* Journey Flow Pills */
-        .journey-flow {
+        /* Portal List (Clean Minimal Chips) */
+        .cs-portal-chips {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            margin: 22px 0;
-            padding: 18px 20px;
-            border-radius: 16px;
-            background: var(--surface-card);
-            border: 1px solid var(--border-subtle);
+            gap: 7px;
         }
 
-        .journey-step {
+        .cs-portal-chip {
             font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-main);
-            padding: 6px 12px;
-            border-radius: 9999px;
-            border: 1px solid var(--border-subtle);
-            background: var(--surface-hover);
-        }
-
-        .journey-arrow {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: var(--accent-blue);
-            font-weight: 700;
-        }
-
-        /* Portals Chip List */
-        .portal-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 18px 0 6px;
-        }
-
-        .portal-chip {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            padding: 5px 11px;
-            border-radius: 9999px;
-            border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            background: var(--surface-card);
-        }
-
-        .portal-chip--highlight {
-            border-color: rgba(59, 130, 246, 0.5);
-            background: var(--accent-blue-light);
-            color: var(--accent-blue);
-            font-weight: 700;
-        }
-
-        /* Glassmorphism Quote Block */
-        .outcome-quote-block {
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-left: 4px solid var(--accent-blue);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            padding: 24px 28px;
-            border-radius: 0 16px 16px 0;
-            font-size: 1.14rem;
+            font-size: 0.72rem;
             font-weight: 500;
-            color: var(--text-main);
-            line-height: 1.6;
-            margin: 24px 0;
+            padding: 5px 10px;
+            border-radius: 9999px;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            background: transparent;
         }
 
-        [data-theme="light"] .outcome-quote-block {
-            background: rgba(255, 255, 255, 0.75);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            border-left: 4px solid var(--accent-blue);
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
-
-        /* Research Paper CTA Card */
-        .paper-cta-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            padding: 22px 24px;
-            border-radius: 18px;
-            background: var(--surface-card);
-            border: 1px solid var(--border-highlight);
-            margin-top: 24px;
-        }
-
-        .paper-cta-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .paper-cta-title {
-            font-size: 1rem;
+        .cs-portal-chip--focus {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
             font-weight: 700;
+        }
+
+        /* Minimal Pull Quote */
+        .cs-quote {
+            border-left: 2px solid var(--accent);
+            padding: 4px 0 4px 20px;
+            font-size: 1.12rem;
+            font-weight: 600;
+            line-height: 1.5;
             color: var(--text-main);
+            margin: 4px 0;
         }
 
-        .paper-cta-sub {
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .paper-cta-btn {
+        /* Clean Inline Link for Full Research Paper PDF */
+        .cs-inline-paper {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 11px 20px;
+            align-self: flex-start;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--accent);
+            padding: 10px 18px;
             border-radius: 9999px;
-            background: var(--text-main);
-            color: var(--bg-page) !important;
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            transition: transform 0.25s ease, opacity 0.25s ease;
+            background: var(--accent-soft);
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
 
-        .paper-cta-btn:hover {
-            transform: translateY(-2px);
-            opacity: 0.9;
+        .cs-inline-paper:hover {
+            transform: translateY(-1px);
+            border-color: var(--accent);
         }
 
-        /* Wide Presentation Deck Section (Dinely-style stacked slides) */
-        .deck-stage {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: var(--deck-width);
-            margin: 0 auto;
-            padding: 0 24px 40px;
-        }
-
-        .deck-header {
-            max-width: var(--column-width);
-            margin: 0 auto 32px;
-        }
-
-        .slides-stack {
+        /* ── PDF-as-Image Slide Stack (Amokh's Clean Sheet Aesthetic) ── */
+        .cs-slide-stack {
             display: flex;
             flex-direction: column;
-            align-items: center;
+            gap: 36px;
             width: 100%;
-            border-radius: 24px;
-            overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-            background: var(--surface-card);
+            margin-top: 6px;
         }
 
-        [data-theme="light"] .slides-stack {
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
-        }
-
-        .slides-stack img {
+        .cs-slide-img {
             width: 100%;
             height: auto;
             display: block;
-            border-bottom: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-subtle);
+            cursor: zoom-in;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.28s ease;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
         }
 
-        .slides-stack img:last-child {
-            border-bottom: none;
+        [data-theme="light"] .cs-slide-img {
+            box-shadow: none;
         }
 
-        .deck-footer-note {
-            max-width: var(--column-width);
-            margin: 28px auto 0;
+        .cs-slide-img:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Persona / Sub-chapter Group */
+        .cs-subchapter {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-top: 20px;
+        }
+
+        .cs-subchapter-head {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cs-subchapter-head p {
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* ── Closing Contact Line ── */
+        .cs-touch-line {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
             flex-wrap: wrap;
-        }
-
-        /* Closing Line */
-        .closing-stage {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: var(--column-width);
-            margin: 0 auto;
-            padding: 16px 24px 96px;
-        }
-
-        .closing-touch-line {
-            margin-top: 24px;
-            padding-top: 32px;
-            border-top: 1px solid var(--border-subtle);
-            font-size: 1.04rem;
+            padding-top: 8px;
+            font-size: 0.96rem;
+            font-weight: 500;
             color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
         }
 
-        .touch-link {
-            color: var(--accent-blue);
+        .cs-touch-link {
+            color: var(--accent);
             font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: color 0.2s ease, transform 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
-        .touch-link:hover {
-            color: #60a5fa;
+        .cs-touch-link:hover {
             transform: translateX(2px);
+            opacity: 0.88;
         }
 
+        /* ── Minimalist Click-to-Zoom Lightbox (Amokh Style) ── */
+        .cs-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
+            cursor: zoom-out;
+        }
+
+        .cs-lightbox.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .cs-lightbox img {
+            max-width: min(1280px, calc(100vw - 40px));
+            max-height: calc(100dvh - 40px);
+            width: auto;
+            height: auto;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.7);
+            transform: scale(0.96);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: default;
+        }
+
+        .cs-lightbox.is-open img {
+            transform: scale(1);
+        }
+
+        /* ── Responsive (Matches Eravathody Weavers Breakpoint Padding) ── */
         @media (max-width: 768px) {
             .case-study-stage {
-                padding: 112px 18px 44px;
+                padding: 110px 20px 80px;
             }
-            .deck-stage {
-                padding: 0 14px 32px;
+            .cs-hero {
+                gap: 22px;
+                padding-bottom: 48px;
             }
-            .closing-stage {
-                padding: 12px 18px 72px;
+            .cs-meta-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px 16px;
             }
-            .case-title {
-                font-size: 1.9rem;
+            .cs-section {
+                padding: 52px 0;
+                gap: 22px;
             }
-            .case-subtitle {
-                font-size: 1.02rem;
-                margin-bottom: 26px;
-            }
-            .hero-image-panel,
-            .slides-stack {
-                border-radius: 16px;
-            }
-            .stats-grid {
+            .cs-metrics-row {
                 grid-template-columns: 1fr;
+                gap: 16px;
             }
-            .meta-strip-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 18px;
+            .cs-slide-stack {
+                gap: 22px;
             }
-            .closing-touch-line {
-                flex-direction: column;
-                align-items: flex-start;
+            .cs-hero-media,
+            .cs-slide-img {
+                border-radius: 14px;
+            }
+            .cs-lightbox {
+                padding: 12px;
+            }
+            .cs-lightbox img {
+                max-width: calc(100vw - 24px);
+                max-height: calc(100dvh - 24px);
+                border-radius: 12px;
             }
         }
     </style>
@@ -680,245 +689,367 @@
         </div>
     </div>
 
-    <!-- ── PART 01: RESEARCH PAPER STAGE ── -->
+    <!-- ── MAIN EDITORIAL CASE STUDY STAGE (760px Column · Same Side Margins as Eravathody) ── -->
     <main class="case-study-stage">
-        <div class="status-badge-row">
-            <span class="status-pill">
-                <span class="status-dot"></span>
-                <span>Ongoing Project · Progress Share</span>
-            </span>
-        </div>
 
-        <h1 class="case-title">The Exam Is Accessible. Is the Journey to It?</h1>
-        <p class="case-subtitle">
-            First, we audited 15 Indian competitive examination portals in a joint accessibility research paper—then carried those findings directly into an inclusive redesign of the CEED website.
-        </p>
-
-        <!-- Hero Image -->
-        <div class="hero-image-panel">
-            <img src="../../inclusive.png" alt="Accessibility in Indian Competitive Examination Portals" class="hero-panel-img" loading="eager" fetchpriority="high">
-        </div>
-
-        <!-- Meta Strip -->
-        <div class="meta-strip-grid">
-            <div class="meta-item">
-                <span class="meta-label">Team</span>
-                <span class="meta-value">Rehan Jose &amp; Malavika P Pillai</span>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Context</span>
-                <span class="meta-value">NIFT Kannur · Inclusive Design</span>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Status</span>
-                <span class="meta-value">Ongoing · Research &amp; CEED Discovery</span>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Methods</span>
-                <span class="meta-value">WAVE Audit, Manual WCAG 2.2, Survey &amp; UX Redesign</span>
-            </div>
-        </div>
-
-        <div class="section-divider" aria-hidden="true"></div>
-
-        <!-- ── PART 01: THE RESEARCH PAPER ── -->
-        <section class="case-section-block">
-            <p class="part-kicker">Part 01 · Research Paper</p>
-            <h2 class="section-heading-text">Accessibility &amp; Inclusivity of Competitive Examination Registration Portals in India</h2>
-            <p class="section-para">
-                Competitive examinations are a primary gateway to higher education, professional licensing, and public employment in India. While conducting bodies increasingly provide accommodations inside the exam hall—such as scribes, extra time, and accessible centres—those measures break down if a candidate with disabilities cannot independently navigate the website to discover the exam, understand eligibility, request provisions, and submit the application.
-            </p>
-            <p class="section-para">
-                Together with my teammate <strong>Malavika P Pillai</strong>, we set out to investigate a focused question: <em>Can a candidate independently discover, navigate, understand, and complete the digital registration journey for an Indian competitive examination using assistive or alternative forms of interaction?</em>
-            </p>
-
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <span class="stat-number">15</span>
-                    <span class="stat-caption">Major Indian exam portals audited across the 2026 registration cycle</span>
+        <!-- HERO -->
+        <header class="cs-hero" id="hero">
+            <div class="cs-hero-head">
+                <div class="cs-meta-inline">
+                    <span>Group project</span>
+                    <span class="cs-meta-sep">·</span>
+                    <span>2026</span>
+                    <span class="cs-meta-sep">·</span>
+                    <span class="cs-meta-status">In progress</span>
                 </div>
-                <div class="stat-card">
-                    <span class="stat-number">2-Layer</span>
-                    <span class="stat-caption">Automated WAVE scans paired with manual keyboard, screen-reader &amp; voice walkthroughs</span>
+                <h1 class="cs-title">The Exam Is Accessible. Is the Journey to It?</h1>
+                <p class="cs-lead">
+                    First, we audited 15 Indian competitive examination portals in a joint accessibility research paper—then carried those findings directly into an inclusive UX redesign of the CEED website.
+                </p>
+            </div>
+
+            <div class="cs-hero-media">
+                <img src="../../inclusive.webp" alt="Accessibility in Indian Competitive Examination Portals" loading="eager" fetchpriority="high">
+            </div>
+
+            <div class="cs-meta-grid">
+                <div class="cs-meta-col">
+                    <h4>Team</h4>
+                    <p>Rehan Jose &amp; Malavika P Pillai</p>
                 </div>
-                <div class="stat-card">
-                    <span class="stat-number">5K–52L+</span>
-                    <span class="stat-caption">Annual candidate scale—from specialized design tests to massive national exams</span>
+                <div class="cs-meta-col">
+                    <h4>Context</h4>
+                    <p>NIFT Kannur · Inclusive Design</p>
+                </div>
+                <div class="cs-meta-col">
+                    <h4>Status</h4>
+                    <p>Research &amp; CEED Discovery</p>
+                </div>
+                <div class="cs-meta-col">
+                    <h4>Methods</h4>
+                    <p>WAVE, WCAG 2.2, Survey &amp; UX</p>
                 </div>
             </div>
 
-            <p class="section-para">
-                We intentionally evaluated portals across the full spectrum of candidate participation—from high-volume national recruitment and entrance systems to specialized design, architecture, and law examinations:
-            </p>
+            <nav class="cs-toc-strip" aria-label="Case study sections">
+                <a href="#paper" class="cs-toc-link">Part 01 · Research Paper</a>
+                <a href="#ceed" class="cs-toc-link">Part 02 · CEED Redesign</a>
+                <a href="#audit" class="cs-toc-link">Heuristic Audit</a>
+                <a href="#accessibility" class="cs-toc-link">WCAG 2.2</a>
+                <a href="#users" class="cs-toc-link">User Survey</a>
+                <a href="#synthesis" class="cs-toc-link">Affinity Mapping</a>
+                <a href="#personas" class="cs-toc-link">Personas &amp; Storyboards</a>
+            </nav>
+        </header>
 
-            <div class="portal-chips" aria-label="15 audited Indian examination portals">
-                <span class="portal-chip">RRB Group D</span>
-                <span class="portal-chip">SSC CGL</span>
-                <span class="portal-chip">NEET UG</span>
-                <span class="portal-chip">NTA / CUET UG</span>
-                <span class="portal-chip">GATE</span>
-                <span class="portal-chip">UPSC CSE</span>
-                <span class="portal-chip">JEE Advanced</span>
-                <span class="portal-chip">CAT</span>
-                <span class="portal-chip">KEAM</span>
-                <span class="portal-chip">CLAT</span>
-                <span class="portal-chip">ICAI</span>
-                <span class="portal-chip">NATA</span>
-                <span class="portal-chip">ICAR</span>
-                <span class="portal-chip">NID DAT</span>
-                <span class="portal-chip portal-chip--highlight">CEED ★</span>
+        <hr class="cs-divider">
+
+        <!-- PART 01 · RESEARCH PAPER (FIRST — BEFORE CEED REDESIGN) -->
+        <section class="cs-section" id="paper">
+            <div class="cs-section-head">
+                <p class="cs-eyebrow">Part 01 · Research Paper</p>
+                <h2 class="cs-h2">Accessibility &amp; Inclusivity of Competitive Examination Registration Portals in India</h2>
+            </div>
+
+            <div class="cs-body">
+                <p>
+                    Competitive examinations are a primary gateway to higher education, professional licensing, and public employment in India. While conducting bodies increasingly provide exam-hall accommodations—such as scribes, extra time, and accessible centres—those measures break down if a candidate with disabilities cannot independently navigate the website to <strong>discover the exam, understand eligibility, request provisions, and submit the application</strong>.
+                </p>
+                <p>
+                    Before touching any redesign, my teammate <strong>Malavika P Pillai</strong> and I authored a joint accessibility study auditing 15 Indian competitive examination portals across the 2026 registration cycle—spanning national recruitment systems handling 50+ lakh applicants alongside specialized design, architecture, and law examinations.
+                </p>
+            </div>
+
+            <div class="cs-metrics-row">
+                <div>
+                    <div class="cs-metric-num">15</div>
+                    <div class="cs-metric-label">Indian exam portals audited across the 2026 cycle</div>
+                </div>
+                <div>
+                    <div class="cs-metric-num">2-Layer</div>
+                    <div class="cs-metric-label">Automated WAVE scans paired with manual keyboard &amp; screen-reader audits</div>
+                </div>
+                <div>
+                    <div class="cs-metric-num">5K–52L+</div>
+                    <div class="cs-metric-label">Annual candidate scale—from design tests to massive national exams</div>
+                </div>
+            </div>
+
+            <div class="cs-portal-chips" aria-label="15 audited Indian examination portals">
+                <span class="cs-portal-chip">RRB Group D</span>
+                <span class="cs-portal-chip">SSC CGL</span>
+                <span class="cs-portal-chip">NEET UG</span>
+                <span class="cs-portal-chip">NTA / CUET UG</span>
+                <span class="cs-portal-chip">GATE</span>
+                <span class="cs-portal-chip">UPSC CSE</span>
+                <span class="cs-portal-chip">JEE Advanced</span>
+                <span class="cs-portal-chip">CAT</span>
+                <span class="cs-portal-chip">KEAM</span>
+                <span class="cs-portal-chip">CLAT</span>
+                <span class="cs-portal-chip">ICAI</span>
+                <span class="cs-portal-chip">NATA</span>
+                <span class="cs-portal-chip">ICAR</span>
+                <span class="cs-portal-chip">NID DAT</span>
+                <span class="cs-portal-chip cs-portal-chip--focus">CEED ★</span>
+            </div>
+
+            <div class="cs-numbered-block">
+                <h3 class="cs-h3">Key gaps uncovered across portals</h3>
+                <ol class="cs-numbered-list">
+                    <li class="cs-numbered-item">
+                        <span class="cs-numbered-title"><span class="cs-numbered-num">01</span>Technical Accessibility</span>
+                        <p class="cs-numbered-desc">Missing alt text, contrast failures, structural and ARIA defects, and unlabeled form controls across portals with no shared accessibility standard.</p>
+                    </li>
+                    <li class="cs-numbered-item">
+                        <span class="cs-numbered-title"><span class="cs-numbered-num">02</span>Structural Navigability</span>
+                        <p class="cs-numbered-desc">Disappearing keyboard focus, auto-opening dropdown traps, inaccessible OTP/pop-up flows, and accessibility panels that vanish the moment registration begins.</p>
+                    </li>
+                    <li class="cs-numbered-item">
+                        <span class="cs-numbered-title"><span class="cs-numbered-num">03</span>Information Accessibility</span>
+                        <p class="cs-numbered-desc">Critical brochures and PwD provisions locked inside untagged PDFs, auto-scrolling date tickers, vague labels, and generic "click here" upload links.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <blockquote class="cs-quote">
+                &ldquo;An accessible examination does not necessarily mean an accessible path to the examination.&rdquo;
+            </blockquote>
+
+            <a href="CompetitveExamsInIndia%20(1).pdf" target="_blank" rel="noopener noreferrer" class="cs-inline-paper">
+                <span>Read the 12-page Research Paper (PDF)</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+        </section>
+
+        <hr class="cs-divider">
+
+        <!-- PART 02 · CEED REDESIGN (APPLIED CASE STUDY) -->
+        <section class="cs-section" id="ceed">
+            <div class="cs-section-head">
+                <p class="cs-eyebrow">Part 02 · Applied Redesign (Ongoing)</p>
+                <h2 class="cs-h2">From research to action: Redesigning the CEED website</h2>
+            </div>
+
+            <div class="cs-body">
+                <p>
+                    After completing the 15-portal research paper, we carried those findings directly into an inclusive redesign of <strong>CEED (Common Entrance Examination for Design)</strong>—India&rsquo;s premier entrance exam for postgraduate design programmes at IITs and IISc. Despite representing the country&rsquo;s design community, CEED recorded the <strong>second-highest WAVE error count (45 errors, 118 alerts, AIM score 3.5)</strong> among all 15 audited portals.
+                </p>
+            </div>
+
+            <div class="cs-slide-stack">
+                <img src="slides/slide-01.jpg?v=2" alt="CEED Website Redesign — Slide 01: Title" class="cs-slide-img" loading="eager">
+                <img src="slides/slide-02.jpg?v=2" alt="CEED Website Redesign — Slide 02: What is CEED?" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-03.jpg?v=2" alt="CEED Website Redesign — Slide 03: Why CEED?" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-04.jpg?v=2" alt="CEED Website Redesign — Slide 04: Problem Statement" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-05.jpg?v=2" alt="CEED Website Redesign — Slide 05: Secondary Research" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-06.jpg?v=2" alt="CEED Website Redesign — Slide 06: Secondary Research Visual" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-07.jpg?v=2" alt="CEED Website Redesign — Slide 07: Findings" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-08.jpg?v=2" alt="CEED Website Redesign — Slide 08: Portal Comparison Matrix" class="cs-slide-img" loading="lazy">
             </div>
         </section>
 
-        <!-- Journey & 3-Level Framework -->
-        <section class="case-section-block">
-            <h2 class="section-heading-text">Accessibility Is a Journey, Not a Feature</h2>
-            <p class="section-para">
-                One of our central findings was that a low automated WAVE error count—or an accessibility toolbar on the homepage—does not guarantee a candidate can finish applying. On portals like UPSC and RRB, accessibility panels present on the main site vanished the moment a candidate entered the registration portal itself. Barriers appeared across every step of the flow:
-            </p>
+        <hr class="cs-divider">
 
-            <div class="journey-flow" aria-label="Examination registration journey stages">
-                <span class="journey-step">Discover</span>
-                <span class="journey-arrow">→</span>
-                <span class="journey-step">Understand</span>
-                <span class="journey-arrow">→</span>
-                <span class="journey-step">Navigate</span>
-                <span class="journey-arrow">→</span>
-                <span class="journey-step">Register</span>
-                <span class="journey-arrow">→</span>
-                <span class="journey-step">Verify</span>
-                <span class="journey-arrow">→</span>
-                <span class="journey-step">Upload</span>
-                <span class="journey-arrow">→</span>
-                <span class="journey-step">Submit</span>
+        <!-- CHAPTER 03 · INFORMATION ARCHITECTURE & HEURISTIC EVALUATION -->
+        <section class="cs-section" id="audit">
+            <div class="cs-section-head">
+                <p class="cs-eyebrow">Heuristic Evaluation</p>
+                <h2 class="cs-h2">Mapping the existing CEED architecture &amp; usability breakdowns</h2>
             </div>
 
-            <div class="gap-cards">
-                <div class="gap-card">
-                    <div class="gap-card-header">
-                        <span class="gap-num">01</span>
-                        <h3 class="gap-title">Technical Accessibility</h3>
-                    </div>
-                    <p class="gap-desc">
-                        Missing alternative text, contrast failures, structural and ARIA defects, and unlabeled form controls detected through WAVE—revealing wide inconsistency with no shared accessibility pattern across Indian exam systems.
-                    </p>
+            <div class="cs-body">
+                <p>
+                    Before proposing any changes, we mapped CEED's current site hierarchy and ran a structured heuristic evaluation across the full candidate journey—<strong>Discover → Understand → Navigate → Register → Verify → Upload → Submit</strong>—documenting where clarity, feedback, error prevention, and navigation consistency break down.
+                </p>
+            </div>
+
+            <div class="cs-slide-stack">
+                <img src="slides/slide-09.jpg?v=2" alt="CEED Website Redesign — Slide 09: Existing Information Architecture" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-10.jpg?v=2" alt="CEED Website Redesign — Slide 10: Heuristic Evaluation 1" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-11.jpg?v=2" alt="CEED Website Redesign — Slide 11: Heuristic Evaluation 2" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-12.jpg?v=2" alt="CEED Website Redesign — Slide 12: Heuristic Evaluation 3" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-13.jpg?v=2" alt="CEED Website Redesign — Slide 13: Heuristic Evaluation 4" class="cs-slide-img" loading="lazy">
+            </div>
+        </section>
+
+        <hr class="cs-divider">
+
+        <!-- CHAPTER 04 · ACCESSIBILITY & WCAG 2.2 -->
+        <section class="cs-section" id="accessibility">
+            <div class="cs-section-head">
+                <p class="cs-eyebrow">Accessibility &amp; WCAG 2.2</p>
+                <h2 class="cs-h2">Where compliance fails real-world assistive workflows</h2>
+            </div>
+
+            <div class="cs-body">
+                <p>
+                    Our manual walkthrough exposed no accessibility panel, no search or sitemap, invisible keyboard focus with auto-opening dropdowns, an untagged PDF brochure opening in the same tab, generic upload links, and help delivered primarily through images. We mapped each failure against <strong>WCAG 2.2 criteria</strong> alongside cognitive and situational barriers beyond the checklist to establish clear redesign objectives.
+                </p>
+            </div>
+
+            <div class="cs-slide-stack">
+                <img src="slides/slide-14.jpg?v=2" alt="CEED Website Redesign — Slide 14: Technical Accessibility" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-15.jpg?v=2" alt="CEED Website Redesign — Slide 15: Journey Stage Observations" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-16.jpg?v=2" alt="CEED Website Redesign — Slide 16: WCAG Criteria Impact" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-17.jpg?v=2" alt="CEED Website Redesign — Slide 17: Barriers Beyond WCAG" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-18.jpg?v=2" alt="CEED Website Redesign — Slide 18: Design Remediation Details" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-19.jpg?v=2" alt="CEED Website Redesign — Slide 19: Redesign Objectives" class="cs-slide-img" loading="lazy">
+            </div>
+        </section>
+
+        <hr class="cs-divider">
+
+        <!-- CHAPTER 05 · STAKEHOLDERS & USER SURVEY -->
+        <section class="cs-section" id="users">
+            <div class="cs-section-head">
+                <p class="cs-eyebrow">Understanding Users</p>
+                <h2 class="cs-h2">Stakeholders, segments &amp; primary candidate survey insights</h2>
+            </div>
+
+            <div class="cs-body">
+                <p>
+                    To ground our audit in lived candidate experience, we prioritized key stakeholders and surveyed aspirants about their actual registration outcomes—capturing where drop-offs happen, how document uploads and form errors interrupt progress, and why saving/payment reliability becomes a decisive anxiety point.
+                </p>
+            </div>
+
+            <div class="cs-slide-stack">
+                <img src="slides/slide-20.jpg?v=2" alt="CEED Website Redesign — Slide 20: Stakeholder Identification" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-21.jpg?v=2" alt="CEED Website Redesign — Slide 21: Stakeholder Prioritization" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-22.jpg?v=2" alt="CEED Website Redesign — Slide 22: User Segments" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-23.jpg?v=2" alt="CEED Website Redesign — Slide 23: Problem Framing" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-24.jpg?v=2" alt="CEED Website Redesign — Slide 24: Survey Insights — Registration Outcome" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-25.jpg?v=2" alt="CEED Website Redesign — Slide 25: Survey Insights — Barriers Behind Drop-off" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-26.jpg?v=2" alt="CEED Website Redesign — Slide 26: Survey Insights — Errors, Saving &amp; Payment" class="cs-slide-img" loading="lazy">
+            </div>
+        </section>
+
+        <hr class="cs-divider">
+
+        <!-- CHAPTER 06 · AFFINITY MAPPING -->
+        <section class="cs-section" id="synthesis">
+            <div class="cs-section-head">
+                <p class="cs-eyebrow">Affinity Mapping</p>
+                <h2 class="cs-h2">Turning raw friction points into actionable design themes</h2>
+            </div>
+
+            <div class="cs-body">
+                <p>
+                    We pulled every observation from our automated scans, manual audits, and survey responses onto a single wall of information, clustering recurring pain points into clear opportunity areas for navigation, clarity, form resilience, and assistive support.
+                </p>
+            </div>
+
+            <div class="cs-slide-stack">
+                <img src="slides/slide-27.jpg?v=2" alt="CEED Website Redesign — Slide 27: Wall of Information" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-28.jpg?v=2" alt="CEED Website Redesign — Slide 28: Affinity Mapping 1" class="cs-slide-img" loading="lazy">
+                <img src="slides/slide-29.jpg?v=2" alt="CEED Website Redesign — Slide 29: Affinity Mapping 2" class="cs-slide-img" loading="lazy">
+            </div>
+        </section>
+
+        <hr class="cs-divider">
+
+        <!-- CHAPTER 07 · PERSONAS, EMPATHY MAPS & STORYBOARDS -->
+        <section class="cs-section" id="personas">
+            <div class="cs-section-head">
+                <p class="cs-eyebrow">Personas &amp; Storyboards</p>
+                <h2 class="cs-h2">Four distinct journeys through the CEED portal</h2>
+            </div>
+
+            <div class="cs-body">
+                <p>
+                    Rather than designing for an abstract "average applicant," we synthesized four representative personas—each with their own emotional journey, realistic scenario, and storyboard illustrating how small portal barriers compound under high-stakes exam deadlines.
+                </p>
+            </div>
+
+            <div class="cs-slide-stack">
+                <img src="slides/slide-30.jpg?v=2" alt="CEED Website Redesign — Slide 30: Personas, Empathy Maps &amp; Scenarios" class="cs-slide-img" loading="lazy">
+            </div>
+
+            <!-- Persona 1: Aarav -->
+            <div class="cs-subchapter">
+                <div class="cs-subchapter-head">
+                    <h3 class="cs-h3">01 · Aarav</h3>
+                    <p>Persona profile, emotional journey map, scenario, and storyboard.</p>
                 </div>
-                <div class="gap-card">
-                    <div class="gap-card-header">
-                        <span class="gap-num">02</span>
-                        <h3 class="gap-title">Structural Navigability</h3>
-                    </div>
-                    <p class="gap-desc">
-                        Keyboard focus that disappeared midway through pages, auto-opening dropdowns forcing users through every menu item, inaccessible pop-ups and OTP inputs, broken mobile ordering, and accessibility controls dropping off during registration and payment.
-                    </p>
-                </div>
-                <div class="gap-card">
-                    <div class="gap-card-header">
-                        <span class="gap-num">03</span>
-                        <h3 class="gap-title">Information Accessibility</h3>
-                    </div>
-                    <p class="gap-desc">
-                        Critical brochures, eligibility rules, and PwD provisions locked inside untagged PDFs; auto-scrolling tickers carrying dates and scribe notices; vague labels like &ldquo;Self-Service Portal&rdquo; or &ldquo;CEN&rdquo;; and generic &ldquo;click here&rdquo; upload links.
-                    </p>
+                <div class="cs-slide-stack">
+                    <img src="slides/slide-31.jpg?v=2" alt="CEED Website Redesign — Slide 31: Persona 1 — Aarav" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-32.jpg?v=2" alt="CEED Website Redesign — Slide 32: Aarav Journey &amp; Emotions" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-33.jpg?v=2" alt="CEED Website Redesign — Slide 33: Scenario of Aarav" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-34.jpg?v=2" alt="CEED Website Redesign — Slide 34: Aarav Storyboard" class="cs-slide-img" loading="lazy">
                 </div>
             </div>
 
-            <div class="outcome-quote-block">
-                &ldquo;An accessible examination does not necessarily mean an accessible path to the examination.&rdquo;
+            <!-- Persona 2: Sneha -->
+            <div class="cs-subchapter">
+                <div class="cs-subchapter-head">
+                    <h3 class="cs-h3">02 · Sneha</h3>
+                    <p>Persona profile, emotional journey map, scenario, and storyboard.</p>
+                </div>
+                <div class="cs-slide-stack">
+                    <img src="slides/slide-35.jpg?v=2" alt="CEED Website Redesign — Slide 35: Persona 2 — Sneha" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-36.jpg?v=2" alt="CEED Website Redesign — Slide 36: Sneha Journey &amp; Emotions" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-37.jpg?v=2" alt="CEED Website Redesign — Slide 37: Scenario of Sneha" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-38.jpg?v=2" alt="CEED Website Redesign — Slide 38: Sneha Storyboard" class="cs-slide-img" loading="lazy">
+                </div>
             </div>
 
-            <div class="paper-cta-card">
-                <div class="paper-cta-meta">
-                    <span class="paper-cta-title">Read the Full Research Paper (PDF)</span>
-                    <span class="paper-cta-sub">12 Pages · Malavika P Pillai &amp; Rehan Jose · NIFT Kannur</span>
+            <!-- Persona 3: Rohan -->
+            <div class="cs-subchapter">
+                <div class="cs-subchapter-head">
+                    <h3 class="cs-h3">03 · Rohan</h3>
+                    <p>Persona profile, emotional journey map, scenario, and storyboard.</p>
                 </div>
-                <a href="CompetitveExamsInIndia%20(1).pdf" target="_blank" rel="noopener noreferrer" class="paper-cta-btn">
-                    <span>Open Paper</span>
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                <div class="cs-slide-stack">
+                    <img src="slides/slide-39.jpg?v=2" alt="CEED Website Redesign — Slide 39: Persona 3 — Rohan" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-40.jpg?v=2" alt="CEED Website Redesign — Slide 40: Rohan Journey &amp; Emotions" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-41.jpg?v=2" alt="CEED Website Redesign — Slide 41: Scenario of Rohan" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-42.jpg?v=2" alt="CEED Website Redesign — Slide 42: Rohan Storyboard" class="cs-slide-img" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Persona 4: Rajesh -->
+            <div class="cs-subchapter">
+                <div class="cs-subchapter-head">
+                    <h3 class="cs-h3">04 · Rajesh</h3>
+                    <p>Persona profile, emotional journey map, scenario, and storyboard.</p>
+                </div>
+                <div class="cs-slide-stack">
+                    <img src="slides/slide-43.jpg?v=2" alt="CEED Website Redesign — Slide 43: Persona 4 — Rajesh" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-44.jpg?v=2" alt="CEED Website Redesign — Slide 44: Rajesh Journey &amp; Emotions" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-45.jpg?v=2" alt="CEED Website Redesign — Slide 45: Scenario of Rajesh" class="cs-slide-img" loading="lazy">
+                    <img src="slides/slide-46.jpg?v=2" alt="CEED Website Redesign — Slide 46: Rajesh Storyboard" class="cs-slide-img" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <hr class="cs-divider">
+
+        <!-- CHAPTER 08 · REFLECTION & WHAT'S NEXT -->
+        <section class="cs-section" id="next">
+            <div class="cs-section-head">
+                <p class="cs-eyebrow">What&rsquo;s Next</p>
+                <h2 class="cs-h2">Moving into restructured IA, accessible wireframes &amp; testing</h2>
+            </div>
+
+            <div class="cs-body">
+                <p>
+                    This project is actively in progress. With our 15-portal accessibility paper, CEED heuristic and WCAG 2.2 audit, primary survey synthesis, affinity mapping, personas, and storyboards complete, we are now moving into restructured information architecture, accessible wireframes, and a tested interactive prototype for CEED.
+                </p>
+            </div>
+
+            <div class="cs-touch-line">
+                <span>Have thoughts on exam accessibility or inclusive design? I&rsquo;d love to hear your perspective.</span>
+                <a href="../../index.html#contact" class="cs-touch-link">
+                    <span>Get in touch</span>
+                    <span>↗</span>
                 </a>
             </div>
         </section>
 
-        <div class="section-divider" aria-hidden="true"></div>
-
-        <!-- Bridge to Part 02: Why CEED -->
-        <section class="case-section-block" style="margin-bottom: 12px;">
-            <p class="part-kicker">Part 02 · Applied Redesign (Ongoing)</p>
-            <h2 class="section-heading-text">From Research to Action: Redesigning the CEED Website</h2>
-            <p class="section-para">
-                After completing the 15-portal study, we chose to focus our redesign on <strong>CEED (Common Entrance Examination for Design)</strong>—India&rsquo;s premier entrance examination for postgraduate design programmes at IITs and IISc. Despite representing the country&rsquo;s design community, CEED recorded the <strong>second-highest WAVE error count (45 errors, 118 alerts, AIM score 3.5)</strong> among all 15 audited portals.
-            </p>
-            <p class="section-para">
-                Our manual audit exposed no accessibility panel, no search or sitemap, invisible keyboard focus with auto-opening dropdowns, an untagged PDF brochure opening inside the same tab, generic &ldquo;click here&rdquo; upload links, and help delivered primarily through images. Below is our ongoing CEED redesign work-in-progress deck—covering heuristic evaluation, WCAG mapping, stakeholder prioritization, candidate survey insights, affinity mapping, personas, empathy maps, and user scenarios.
-            </p>
-        </section>
     </main>
 
-    <!-- ── PART 02: CEED REDESIGN PRESENTATION DECK (DINELY-STYLE STACK) ── -->
-    <section class="deck-stage" aria-label="CEED Website Redesign Presentation Deck">
-        <div class="slides-stack">
-            <img src="slides/slide-01.jpg?v=2" alt="CEED Website Redesign — Slide 01: Title" loading="eager">
-            <img src="slides/slide-02.jpg?v=2" alt="CEED Website Redesign — Slide 02: What is CEED?" loading="eager">
-            <img src="slides/slide-03.jpg?v=2" alt="CEED Website Redesign — Slide 03: Why CEED?" loading="lazy">
-            <img src="slides/slide-04.jpg?v=2" alt="CEED Website Redesign — Slide 04: Problem Statement" loading="lazy">
-            <img src="slides/slide-05.jpg?v=2" alt="CEED Website Redesign — Slide 05: Secondary Research" loading="lazy">
-            <img src="slides/slide-06.jpg?v=2" alt="CEED Website Redesign — Slide 06: Secondary Research Visual" loading="lazy">
-            <img src="slides/slide-07.jpg?v=2" alt="CEED Website Redesign — Slide 07: Findings" loading="lazy">
-            <img src="slides/slide-08.jpg?v=2" alt="CEED Website Redesign — Slide 08: Portal Comparison Matrix" loading="lazy">
-            <img src="slides/slide-09.jpg?v=2" alt="CEED Website Redesign — Slide 09: Existing Information Architecture" loading="lazy">
-            <img src="slides/slide-10.jpg?v=2" alt="CEED Website Redesign — Slide 10: Heuristic Evaluation 1" loading="lazy">
-            <img src="slides/slide-11.jpg?v=2" alt="CEED Website Redesign — Slide 11: Heuristic Evaluation 2" loading="lazy">
-            <img src="slides/slide-12.jpg?v=2" alt="CEED Website Redesign — Slide 12: Heuristic Evaluation 3" loading="lazy">
-            <img src="slides/slide-13.jpg?v=2" alt="CEED Website Redesign — Slide 13: Heuristic Evaluation 4" loading="lazy">
-            <img src="slides/slide-14.jpg?v=2" alt="CEED Website Redesign — Slide 14: Technical Accessibility" loading="lazy">
-            <img src="slides/slide-15.jpg?v=2" alt="CEED Website Redesign — Slide 15: Journey Stage Observations" loading="lazy">
-            <img src="slides/slide-16.jpg?v=2" alt="CEED Website Redesign — Slide 16: WCAG Criteria Impact" loading="lazy">
-            <img src="slides/slide-17.jpg?v=2" alt="CEED Website Redesign — Slide 17: Barriers Beyond WCAG" loading="lazy">
-            <img src="slides/slide-18.jpg?v=2" alt="CEED Website Redesign — Slide 18: Design Remediation Details" loading="lazy">
-            <img src="slides/slide-19.jpg?v=2" alt="CEED Website Redesign — Slide 19: Redesign Objectives" loading="lazy">
-            <img src="slides/slide-20.jpg?v=2" alt="CEED Website Redesign — Slide 20: Stakeholder Identification" loading="lazy">
-            <img src="slides/slide-21.jpg?v=2" alt="CEED Website Redesign — Slide 21: Stakeholder Prioritization" loading="lazy">
-            <img src="slides/slide-22.jpg?v=2" alt="CEED Website Redesign — Slide 22: User Segments" loading="lazy">
-            <img src="slides/slide-23.jpg?v=2" alt="CEED Website Redesign — Slide 23: Problem Framing" loading="lazy">
-            <img src="slides/slide-24.jpg?v=2" alt="CEED Website Redesign — Slide 24: Survey Insights — Registration Outcome" loading="lazy">
-            <img src="slides/slide-25.jpg?v=2" alt="CEED Website Redesign — Slide 25: Survey Insights — Barriers Behind Drop-off" loading="lazy">
-            <img src="slides/slide-26.jpg?v=2" alt="CEED Website Redesign — Slide 26: Survey Insights — Errors, Saving &amp; Payment" loading="lazy">
-            <img src="slides/slide-27.jpg?v=2" alt="CEED Website Redesign — Slide 27: Wall of Information" loading="lazy">
-            <img src="slides/slide-28.jpg?v=2" alt="CEED Website Redesign — Slide 28: Affinity Mapping 1" loading="lazy">
-            <img src="slides/slide-29.jpg?v=2" alt="CEED Website Redesign — Slide 29: Affinity Mapping 2" loading="lazy">
-            <img src="slides/slide-30.jpg?v=2" alt="CEED Website Redesign — Slide 30: Personas, Empathy Maps &amp; Scenarios" loading="lazy">
-            <img src="slides/slide-31.jpg?v=2" alt="CEED Website Redesign — Slide 31: Persona 1 — Aarav" loading="lazy">
-            <img src="slides/slide-32.jpg?v=2" alt="CEED Website Redesign — Slide 32: Aarav Journey &amp; Emotions" loading="lazy">
-            <img src="slides/slide-33.jpg?v=2" alt="CEED Website Redesign — Slide 33: Scenario of Aarav" loading="lazy">
-            <img src="slides/slide-34.jpg?v=2" alt="CEED Website Redesign — Slide 34: Aarav Storyboard" loading="lazy">
-            <img src="slides/slide-35.jpg?v=2" alt="CEED Website Redesign — Slide 35: Persona 2 — Sneha" loading="lazy">
-            <img src="slides/slide-36.jpg?v=2" alt="CEED Website Redesign — Slide 36: Sneha Journey &amp; Emotions" loading="lazy">
-            <img src="slides/slide-37.jpg?v=2" alt="CEED Website Redesign — Slide 37: Scenario of Sneha" loading="lazy">
-            <img src="slides/slide-38.jpg?v=2" alt="CEED Website Redesign — Slide 38: Sneha Storyboard" loading="lazy">
-            <img src="slides/slide-39.jpg?v=2" alt="CEED Website Redesign — Slide 39: Persona 3 — Rohan" loading="lazy">
-            <img src="slides/slide-40.jpg?v=2" alt="CEED Website Redesign — Slide 40: Rohan Journey &amp; Emotions" loading="lazy">
-            <img src="slides/slide-41.jpg?v=2" alt="CEED Website Redesign — Slide 41: Scenario of Rohan" loading="lazy">
-            <img src="slides/slide-42.jpg?v=2" alt="CEED Website Redesign — Slide 42: Rohan Storyboard" loading="lazy">
-            <img src="slides/slide-43.jpg?v=2" alt="CEED Website Redesign — Slide 43: Persona 4 — Rajesh" loading="lazy">
-            <img src="slides/slide-44.jpg?v=2" alt="CEED Website Redesign — Slide 44: Rajesh Journey &amp; Emotions" loading="lazy">
-            <img src="slides/slide-45.jpg?v=2" alt="CEED Website Redesign — Slide 45: Scenario of Rajesh" loading="lazy">
-            <img src="slides/slide-46.jpg?v=2" alt="CEED Website Redesign — Slide 46: Rajesh Storyboard" loading="lazy">
-        </div>
-    </section>
-
-    <!-- ── ONGOING PROGRESS NOTE & CLOSING ── -->
-    <div class="closing-stage">
-        <div class="outcome-quote-block" style="margin-top: 8px;">
-            <strong>What&rsquo;s Next:</strong> This project is actively in progress. With our 15-portal research paper, CEED audit, survey synthesis, personas, and storyboards complete, we are now moving into restructured information architecture, accessible wireframes, and a tested interactive prototype for CEED.
-        </div>
-
-        <div class="closing-touch-line">
-            <span>Have thoughts on exam accessibility or inclusive design? I&rsquo;d love to hear your perspective.</span>
-            <a href="../../index.html#contact" class="touch-link">
-                <span>Get in touch</span>
-                <span>↗</span>
-            </a>
-        </div>
+    <!-- Minimalist Click-to-Zoom Slide Lightbox -->
+    <div id="cs-lightbox" class="cs-lightbox" role="dialog" aria-modal="true" aria-label="Expanded slide preview">
+        <img id="cs-lightbox-img" src="" alt="Expanded slide preview">
     </div>
 
     <!-- Global Sitemap Footer -->
@@ -944,7 +1075,8 @@
                     <ul class="sitemap-list">
                         <li><a href="../../index.html#home" class="sitemap-link">Home</a></li>
                         <li><a href="../../about.html" class="sitemap-link">About</a></li>
-                        <li><a href="../../projects.html" class="sitemap-link">Projects Archive</a></li>
+                        <li><a href="../../projects.html" class="sitemap-link">Projects</a></li>
+                        <li><a href="../../playground.html" class="sitemap-link">Play</a></li>
                         <li><a href="../../about.html#experience" class="sitemap-link">Experience</a></li>
                         <li><a href="../../index.html#contact" class="sitemap-link">Contact</a></li>
                         <li><a href="../../ResumeRehanJose.pdf" target="_blank" class="sitemap-link">Resume <span class="sitemap-link-external">↗</span></a></li>
@@ -973,11 +1105,52 @@
         </div>
     </footer>
 
-    <!-- Initialize Lucide Icons, Mobile Menu & Floating Scroll Top -->
+    <!-- Initialize Lucide Icons, Lightbox, Mobile Menu & Floating Scroll Top -->
     <script>
         if (typeof lucide !== 'undefined') {
             lucide.createIcons();
         }
+
+        // Minimalist Click-to-Zoom Slide Lightbox (Backdrop click, Escape, Left/Right arrows)
+        (function () {
+            const lightbox = document.getElementById('cs-lightbox');
+            const lightboxImg = document.getElementById('cs-lightbox-img');
+            const slides = Array.from(document.querySelectorAll('.cs-slide-img'));
+            let currentIdx = -1;
+
+            function openAt(idx) {
+                if (!lightbox || !lightboxImg || idx < 0 || idx >= slides.length) return;
+                currentIdx = idx;
+                lightboxImg.src = slides[idx].currentSrc || slides[idx].src;
+                lightboxImg.alt = slides[idx].alt || 'Expanded slide preview';
+                lightbox.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                if (!lightbox || !lightbox.classList.contains('is-open')) return;
+                lightbox.classList.remove('is-open');
+                document.body.style.overflow = '';
+                currentIdx = -1;
+            }
+
+            slides.forEach((img, idx) => {
+                img.addEventListener('click', () => openAt(idx));
+            });
+
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox || !lightbox.classList.contains('is-open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight' && currentIdx < slides.length - 1) openAt(currentIdx + 1);
+                if (e.key === 'ArrowLeft' && currentIdx > 0) openAt(currentIdx - 1);
+            });
+        })();
 
         // Mobile Menu
         const mobileMenu = document.getElementById('mobile-menu');
